@@ -97,7 +97,42 @@ fn main() {
     let dico = DictionnaireBribraille::nouveau();
     
     // Flux de test : forme 'A' (0x41) + parité + forme 'SOS' (0x5A) + parité + forme inconnue (0x00) + parité
-    let flux = "01000001 1 01011010 0 00000000 0"; 
+    let flux = "01000001 1 01011010 0 00000000 0";
+## 6. Le Schéma Visuel (L'Architecture Mémoire)
+
+```text
+┌────────────────────────────────────────────────────────────────────────┐
+│ ESP32 - MÉMOIRE FLASH (Le Matériel)                                    │
+│                                                                        │
+│   ┌────────────────────────────────────────────────────────────────┐   │
+│   │ 📦 PROGRAMME EN RUST (Le Cerveau / Le Petit Processeur)        │   │
+│   │                                                                │   │
+│   │  [ FONCTION 1 : LE PORTIER ]                                   │   │
+│   │  Vérifie la forme (Miroir Destructif).                         │   │
+│   │  Si le bit central est faux ➔ Le message tombe dans le VIDE.   │   │
+│   │  Si le bit central est bon ➔ Il passe à la fonction 2.         │   │
+│   │                                                                │   │
+│   │  [ FONCTION 2 : L'INDEX ]                                      │   │
+│   │  Prend l'octet validé comme numéro de case.                    │   │
+│   │                                                                │   │
+│   │  [ FONCTION 3 : LE DICTIONNAIRE ]                              │   │
+│   │  Affiche le texte correspondant.                               │   │
+│   └──────────────────────────┬─────────────────────────────────────┘   │
+│                              │                                         │
+│                              ▼                                         │
+│   ┌──────────────────────┐        ┌──────────────────────┐             │
+│   │   256 OCTETS (Dico)  │        │    256 MOTS (Dico)   │             │
+│   │                      │        │                      │             │
+│   │  [ 0x00 ] ➔ [ VIDE ] │        │  [ 0 ] ➔ "FIN"       │             │
+│   │  [ 0x01 ] ➔ [ VIDE ] │        │  [ 1 ] ➔ "TSUNAMI"   │             │
+│   │    ...     ...       │        │    ...     ...       │             │
+│   │  [ 0x5A ] ◄──────────╬════════╬═►[ 90] ➔ "SOS"       │             │
+│   │  [ 0x5B ] ➔ [ VIDE ] │        │  [ 91] ➔ "MAISON"    │             │
+│   │    ...     ...       │        │    ...     ...       │             │
+│   └──────────────────────┘        └──────────────────────┘             │
+│                                                                        │
+│   (Le bloc de gauche filtre)       (Le bloc de droite traduit)         │
+└────────────────────────────────────────────────────────────────────────┘
     
     executer_flux(flux, &dico);
 }
