@@ -1,6 +1,5 @@
 Voici le document de référence absolu pour ton projet. Il regroupe tout ce qu'on a construit : la logique mathématique du langage, le tableau visuel des 256 cellules, le dictionnaire gravé et le code source Rust pour l'exécutable natif. 
 
-Tu peux copier-coller ce document complet dans un fichier `BIBRAI_REFERENCE.md` sur ton PC.
 
 ***
 
